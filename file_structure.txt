@@ -1,0 +1,65 @@
+Directory Structure for 'student-management':
+
+├── .vscode
+│   ├── settings.json
+├── API_DOCUMENTATION.md
+├── file_structure.txt
+├── file_structure_metadata.txt
+├── load_folders.py
+├── pom.xml
+├── schema.sql
+├── SETUP_GUIDE.md
+├── src
+│   ├── main
+│   │   ├── java
+│   │   │   ├── com
+│   │   │   │   ├── school
+│   │   │   │   │   ├── controller
+│   │   │   │   │   │   ├── StudentController.java
+│   │   │   │   │   │   ├── StudentWebController.java
+│   │   │   │   │   ├── exception
+│   │   │   │   │   │   ├── DuplicateEmailException.java
+│   │   │   │   │   │   ├── GlobalExceptionHandler.java
+│   │   │   │   │   │   ├── StudentNotFoundException.java
+│   │   │   │   │   ├── model
+│   │   │   │   │   │   ├── Student.java
+│   │   │   │   │   ├── repository
+│   │   │   │   │   │   ├── StudentRepository.java
+│   │   │   │   │   ├── service
+│   │   │   │   │   │   ├── StudentService.java
+│   │   │   │   │   ├── StudentManagementApplication.java
+│   │   ├── resources
+│   │   │   ├── application.properties
+│   │   │   ├── templates
+│   │   │   │   ├── add-student.html
+│   │   │   │   ├── students.html
+├── target
+│   ├── classes
+│   │   ├── application.properties
+│   │   ├── com
+│   │   │   ├── school
+│   │   │   │   ├── controller
+│   │   │   │   │   ├── StudentController.class
+│   │   │   │   │   ├── StudentWebController.class
+│   │   │   │   ├── exception
+│   │   │   │   │   ├── DuplicateEmailException.class
+│   │   │   │   │   ├── GlobalExceptionHandler.class
+│   │   │   │   │   ├── StudentNotFoundException.class
+│   │   │   │   ├── model
+│   │   │   │   │   ├── Student.class
+│   │   │   │   ├── repository
+│   │   │   │   │   ├── StudentRepository.class
+│   │   │   │   ├── service
+│   │   │   │   │   ├── StudentService.class
+│   │   │   │   ├── StudentManagementApplication.class
+│   │   ├── templates
+│   │   │   ├── add-student.html
+│   │   │   ├── students.html
+│   ├── generated-sources
+│   │   ├── annotations
+│   ├── maven-status
+│   │   ├── maven-compiler-plugin
+│   │   │   ├── compile
+│   │   │   │   ├── default-compile
+│   │   │   │   │   ├── createdFiles.lst
+│   │   │   │   │   ├── inputFiles.lst

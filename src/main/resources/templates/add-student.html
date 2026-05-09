@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${isEdit} ? 'Edit Student' : 'Add New Student'"></title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2 th:text="${isEdit} ? 'Edit Student' : 'Add New Student'"></h2>
+
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+        <form th:action="@{/save}" th:object="${student}" method="post">
+            <!-- Hidden ID for editing -->
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" th:field="*{name}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" th:field="*{email}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Age</label>
+                <input type="number" class="form-control" th:field="*{age}" required min="16">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="text" class="form-control" th:field="*{phone}" required>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Address</label>
+                <textarea class="form-control" th:field="*{address}" rows="3" required></textarea>
+            </div>
+
+            <input type="hidden" name="isEdit" th:value="${isEdit}" />
+
+            <button type="submit" class="btn btn-success">
+                <span th:text="${isEdit} ? 'Update Student' : 'Save Student'"></span>
+            </button>
+            <a th:href="@{/}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>

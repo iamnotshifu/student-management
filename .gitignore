@@ -1,0 +1,46 @@
+# Java
+# Maven
+target/
+*.jar
+*.war
+*.nar
+*.ear
+*.class
+
+# Logs
+*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+application-local.properties
+application-dev.properties
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# # Maven Wrapper (optional - you can keep it)
+# !mvnw
+# !mvnw.cmd
+
+# Compiled frontend (if any)
+node_modules/
+dist/
+build/
+
+
+load_folders.py
+file_structure_metadata.txt

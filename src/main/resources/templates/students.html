@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/5.3.3/css/bootstrap.min.css}">
+    <style>
+        body { padding: 30px; background-color: #f8f9fa; }
+        .header { margin-bottom: 25px; }
+        .card { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .table th { background-color: #212529; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <div class="header d-flex justify-content-between align-items-center">
+            <div>
+                <h1 class="display-5 fw-bold">Student Management System</h1>
+                <p class="lead text-muted">Admin Dashboard</p>
+            </div>
+            <a th:href="@{/add}" class="btn btn-primary btn-lg">+ Add New Student</a>
+        </div>
+
+        <!-- Search -->
+        <div class="row mb-4">
+            <div class="col-md-7">
+                <form th:action="@{/}" method="get" class="d-flex">
+                    <input type="text" class="form-control form-control-lg me-2" 
+                           name="keyword" th:value="${keyword}" 
+                           placeholder="Search by name or email...">
+                    <button type="submit" class="btn btn-primary btn-lg px-4">Search</button>
+                    <a th:href="@{/}" class="btn btn-outline-secondary btn-lg ms-2">Clear</a>
+                </form>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header bg-dark text-white d-flex justify-content-between">
+                <h5>All Students 
+                    <span th:if="${keyword}" class="badge bg-warning ms-2">Search: <span th:text="${keyword}"></span></span>
+                </h5>
+                <span class="badge bg-info" th:text="${students.size()} + ' students'"></span>
+            </div>
+            
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Age</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Created At</th>
+                            <th width="140">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="student : ${students}">
+                            <td th:text="${student.id}"></td>
+                            <td th:text="${student.name}"></td>
+                            <td th:text="${student.email}"></td>
+                            <td th:text="${student.age}"></td>
+                            <td th:text="${student.phone}"></td>
+                            <td th:text="${student.address}"></td>
+                            <!-- Fixed Date Formatting -->
+                            <td th:text="${student.createdAt != null ? student.createdAt.format(T(java.time.format.DateTimeFormatter).ofPattern('dd MMM yyyy HH:mm')) : 'N/A'}"></td>
+                            <td>
+                                <a th:href="@{/edit/{id}(id=${student.id})}" 
+                                   class="btn btn-warning btn-sm me-1">Edit</a>
+                                <a th:href="@{/delete/{id}(id=${student.id})}" 
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Delete this student?')">Delete</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div th:if="${students.isEmpty()}" class="card-body text-center py-5 text-muted">
+                <h5 th:if="${keyword}">No students found for "<span th:text="${keyword}"></span>"</h5>
+                <h5 th:unless="${keyword}">No students registered yet.</h5>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
